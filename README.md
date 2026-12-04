@@ -65,7 +65,7 @@ If `which tempus` prints nothing, stop and ask the lab admin — nothing else wi
 
 ```bash
 cd ~
-git clone https://github.com/<ORG_OR_USER>/tempus-sta-lab.git
+git clone https://github.com/<USERNAME>/tempus-sta-lab.git
 cd tempus-sta-lab
 ```
 
