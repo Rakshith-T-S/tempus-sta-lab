@@ -1,0 +1,9 @@
+# Force LF line endings so scripts run on Linux even if cloned on Windows.
+* text=auto eol=lf
+*.sh  text eol=lf
+*.tcl text eol=lf
+*.lib text eol=lf
+*.spef text eol=lf
+*.v   text eol=lf
+*.sdc text eol=lf
+*.png binary

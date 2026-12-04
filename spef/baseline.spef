@@ -1,0 +1,254 @@
+*SPEF "IEEE 1481-1998"
+*DESIGN "sta_demo"
+*DATE "2024-01-01 00:00:00"
+*VENDOR "CC0 educational kit"
+*PROGRAM "synthetic RC generator"
+*VERSION "1.0"
+*DESIGN_FLOW "NAME_SCOPE LOCAL" "PIN_CAP NONE"
+*DIVIDER /
+*DELIMITER :
+*BUS_DELIMITER [ ]
+*T_UNIT 1 NS
+*C_UNIT 1 PF
+*R_UNIT 1 OHM
+*L_UNIT 1 HENRY
+
+*PORTS
+clk I
+din I
+dout O
+status O
+
+*D_NET din 0.002200
+
+*CONN
+*I u_launch:D I
+*P din I
+
+*CAP
+1 u_launch:D 0.001200
+2 din 0.001000
+
+*RES
+1 din u_launch:D 20.0
+*END
+
+*D_NET clk 0.004600
+
+*CONN
+*I u_launch:CK I
+*I u_setup:CK I
+*I u_hold:CK I
+*P clk I
+
+*CAP
+1 u_launch:CK 0.001200
+2 u_setup:CK 0.001200
+3 u_hold:CK 0.001200
+4 clk 0.001000
+
+*RES
+1 clk u_launch:CK 20.0
+2 clk u_setup:CK 25.0
+3 clk u_hold:CK 30.0
+*END
+
+*D_NET q_launch 0.003400
+
+*CONN
+*I u_launch:Q O
+*I u_s0:A I
+*I u_short:A I
+
+*CAP
+1 u_launch:Q 0.001000
+2 u_s0:A 0.001200
+3 u_short:A 0.001200
+
+*RES
+1 u_launch:Q u_s0:A 20.0
+2 u_launch:Q u_short:A 25.0
+*END
+
+*D_NET long_n7 0.002200
+
+*CONN
+*I u_setup:D I
+*I u_s7:Y O
+
+*CAP
+1 u_setup:D 0.001200
+2 u_s7:Y 0.001000
+
+*RES
+1 u_s7:Y u_setup:D 20.0
+*END
+
+*D_NET q_setup 0.002200
+
+*CONN
+*I u_setup:Q O
+*I u_out:A I
+
+*CAP
+1 u_setup:Q 0.001000
+2 u_out:A 0.001200
+
+*RES
+1 u_setup:Q u_out:A 20.0
+*END
+
+*D_NET short_n 0.002200
+
+*CONN
+*I u_hold:D I
+*I u_short:Y O
+
+*CAP
+1 u_hold:D 0.001200
+2 u_short:Y 0.001000
+
+*RES
+1 u_short:Y u_hold:D 20.0
+*END
+
+*D_NET q_hold 0.002200
+
+*CONN
+*I u_hold:Q O
+*I u_status:A I
+
+*CAP
+1 u_hold:Q 0.001000
+2 u_status:A 0.001200
+
+*RES
+1 u_hold:Q u_status:A 20.0
+*END
+
+*D_NET long_n0 0.002200
+
+*CONN
+*I u_s0:Y O
+*I u_s1:A I
+
+*CAP
+1 u_s0:Y 0.001000
+2 u_s1:A 0.001200
+
+*RES
+1 u_s0:Y u_s1:A 20.0
+*END
+
+*D_NET long_n1 0.002200
+
+*CONN
+*I u_s1:Y O
+*I u_s2:A I
+
+*CAP
+1 u_s1:Y 0.001000
+2 u_s2:A 0.001200
+
+*RES
+1 u_s1:Y u_s2:A 20.0
+*END
+
+*D_NET long_n2 0.002200
+
+*CONN
+*I u_s2:Y O
+*I u_s3:A I
+
+*CAP
+1 u_s2:Y 0.001000
+2 u_s3:A 0.001200
+
+*RES
+1 u_s2:Y u_s3:A 20.0
+*END
+
+*D_NET long_n3 0.002200
+
+*CONN
+*I u_s3:Y O
+*I u_s4:A I
+
+*CAP
+1 u_s3:Y 0.001000
+2 u_s4:A 0.001200
+
+*RES
+1 u_s3:Y u_s4:A 20.0
+*END
+
+*D_NET long_n4 0.002200
+
+*CONN
+*I u_s4:Y O
+*I u_s5:A I
+
+*CAP
+1 u_s4:Y 0.001000
+2 u_s5:A 0.001200
+
+*RES
+1 u_s4:Y u_s5:A 20.0
+*END
+
+*D_NET long_n5 0.002200
+
+*CONN
+*I u_s5:Y O
+*I u_s6:A I
+
+*CAP
+1 u_s5:Y 0.001000
+2 u_s6:A 0.001200
+
+*RES
+1 u_s5:Y u_s6:A 20.0
+*END
+
+*D_NET long_n6 0.002200
+
+*CONN
+*I u_s6:Y O
+*I u_s7:A I
+
+*CAP
+1 u_s6:Y 0.001000
+2 u_s7:A 0.001200
+
+*RES
+1 u_s6:Y u_s7:A 20.0
+*END
+
+*D_NET dout 0.002200
+
+*CONN
+*I u_out:Y O
+*P dout O
+
+*CAP
+1 u_out:Y 0.001000
+2 dout 0.001200
+
+*RES
+1 u_out:Y dout 20.0
+*END
+
+*D_NET status 0.002200
+
+*CONN
+*I u_status:Y O
+*P status O
+
+*CAP
+1 u_status:Y 0.001000
+2 status 0.001200
+
+*RES
+1 u_status:Y status 20.0
+*END
+

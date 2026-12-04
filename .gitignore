@@ -1,0 +1,11 @@
+reports/*
+!reports/.gitkeep
+*.log
+*.cmd
+*.cmd[0-9]*
+*.logv
+*.log[0-9]*
+.cadence/
+__pycache__/
+*.vvp
+*~

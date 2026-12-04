@@ -1,0 +1,221 @@
+/* CC0 1.0. Synthetic NLDM educational library (fast).
+   NOT silicon characterization. For STA teaching only. */
+library (EDU_FAST) {
+  technology (cmos);
+  delay_model : table_lookup;
+  time_unit : "1ns";
+  voltage_unit : "1V";
+  current_unit : "1mA";
+  pulling_resistance_unit : "1kohm";
+  capacitive_load_unit (1,pf);
+  leakage_power_unit : "1nW";
+  nom_process : 1;
+  nom_voltage : 1.0;
+  nom_temperature : 25;
+  default_input_pin_cap : 0.002;
+  default_output_pin_cap : 0.0;
+  default_inout_pin_cap : 0.002;
+  default_max_transition : 0.50;
+  input_threshold_pct_rise : 50;
+  input_threshold_pct_fall : 50;
+  output_threshold_pct_rise : 50;
+  output_threshold_pct_fall : 50;
+  slew_lower_threshold_pct_rise : 20;
+  slew_lower_threshold_pct_fall : 20;
+  slew_upper_threshold_pct_rise : 80;
+  slew_upper_threshold_pct_fall : 80;
+  operating_conditions (EDU_FAST_OP) {
+    process : 1;
+    voltage : 1.0;
+    temperature : 25;
+  }
+  default_operating_conditions : EDU_FAST_OP;
+  lu_table_template (delay_template) {
+    variable_1 : input_net_transition;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("0.02, 0.10, 0.30");
+    index_2 ("0.002, 0.02, 0.08");
+  }
+  lu_table_template (constraint_template) {
+    variable_1 : constrained_pin_transition;
+    variable_2 : related_pin_transition;
+    index_1 ("0.02, 0.10, 0.30");
+    index_2 ("0.02, 0.10, 0.30");
+  }
+  cell (BUF_X1) {
+    area : 1.0;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (Y) {
+      direction : output;
+      function : "A";
+      max_capacitance : 0.08;
+      max_transition : 0.50;
+      timing () {
+        related_pin : "A";
+        timing_type : combinational;
+        timing_sense : positive_unate;
+        cell_rise (delay_template) {
+          values ("0.09830, 0.11180, 0.15680", \
+            "0.10550, 0.11900, 0.16400", \
+            "0.12350, 0.13700, 0.18200");
+        }
+        cell_fall (delay_template) {
+          values ("0.09830, 0.11180, 0.15680", \
+            "0.10550, 0.11900, 0.16400", \
+            "0.12350, 0.13700, 0.18200");
+        }
+        rise_transition (delay_template) {
+          values ("0.04320, 0.04950, 0.07050", \
+            "0.05320, 0.05950, 0.08050", \
+            "0.07820, 0.08450, 0.10550");
+        }
+        fall_transition (delay_template) {
+          values ("0.04320, 0.04950, 0.07050", \
+            "0.05320, 0.05950, 0.08050", \
+            "0.07820, 0.08450, 0.10550");
+        }
+      }
+    }
+  }
+  cell (BUF_X4) {
+    area : 3.0;
+    pin (A) { direction : input; capacitance : 0.006; }
+    pin (Y) {
+      direction : output;
+      function : "A";
+      max_capacitance : 0.08;
+      max_transition : 0.50;
+      timing () {
+        related_pin : "A";
+        timing_type : combinational;
+        timing_sense : positive_unate;
+        cell_rise (delay_template) {
+          values ("0.04240, 0.04780, 0.06580", \
+            "0.04960, 0.05500, 0.07300", \
+            "0.06760, 0.07300, 0.09100");
+        }
+        cell_fall (delay_template) {
+          values ("0.04240, 0.04780, 0.06580", \
+            "0.04960, 0.05500, 0.07300", \
+            "0.06760, 0.07300, 0.09100");
+        }
+        rise_transition (delay_template) {
+          values ("0.02820, 0.03450, 0.05550", \
+            "0.03820, 0.04450, 0.06550", \
+            "0.06320, 0.06950, 0.09050");
+        }
+        fall_transition (delay_template) {
+          values ("0.02820, 0.03450, 0.05550", \
+            "0.03820, 0.04450, 0.06550", \
+            "0.06320, 0.06950, 0.09050");
+        }
+      }
+    }
+  }
+  cell (DLY_X1) {
+    area : 2.0;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (Y) {
+      direction : output;
+      function : "A";
+      max_capacitance : 0.08;
+      max_transition : 0.50;
+      timing () {
+        related_pin : "A";
+        timing_type : combinational;
+        timing_sense : positive_unate;
+        cell_rise (delay_template) {
+          values ("0.16330, 0.17680, 0.22180", \
+            "0.17050, 0.18400, 0.22900", \
+            "0.18850, 0.20200, 0.24700");
+        }
+        cell_fall (delay_template) {
+          values ("0.16330, 0.17680, 0.22180", \
+            "0.17050, 0.18400, 0.22900", \
+            "0.18850, 0.20200, 0.24700");
+        }
+        rise_transition (delay_template) {
+          values ("0.05320, 0.05950, 0.08050", \
+            "0.06320, 0.06950, 0.09050", \
+            "0.08820, 0.09450, 0.11550");
+        }
+        fall_transition (delay_template) {
+          values ("0.05320, 0.05950, 0.08050", \
+            "0.06320, 0.06950, 0.09050", \
+            "0.08820, 0.09450, 0.11550");
+        }
+      }
+    }
+  }
+  cell (DFF_X1) {
+    area : 5.0;
+    ff (IQ, IQN) {
+      clocked_on : "CK";
+      next_state : "D";
+    }
+    pin (CK) { direction : input; clock : true; capacitance : 0.004; }
+    pin (D) {
+      direction : input;
+      capacitance : 0.002;
+      timing () {
+        related_pin : "CK";
+        timing_type : setup_rising;
+        rise_constraint (constraint_template) {
+          values ("0.05620, 0.05820, 0.06320", \
+            "0.05900, 0.06100, 0.06600", \
+            "0.06600, 0.06800, 0.07300");
+        }
+        fall_constraint (constraint_template) {
+          values ("0.05620, 0.05820, 0.06320", \
+            "0.05900, 0.06100, 0.06600", \
+            "0.06600, 0.06800, 0.07300");
+        }
+      }
+      timing () {
+        related_pin : "CK";
+        timing_type : hold_rising;
+        rise_constraint (constraint_template) {
+          values ("0.16060, 0.16140, 0.16340", \
+            "0.16220, 0.16300, 0.16500", \
+            "0.16620, 0.16700, 0.16900");
+        }
+        fall_constraint (constraint_template) {
+          values ("0.16060, 0.16140, 0.16340", \
+            "0.16220, 0.16300, 0.16500", \
+            "0.16620, 0.16700, 0.16900");
+        }
+      }
+    }
+    pin (Q) {
+      direction : output;
+      function : "IQ";
+      max_capacitance : 0.08;
+      max_transition : 0.50;
+      timing () {
+        related_pin : "CK";
+        timing_type : rising_edge;
+        timing_sense : non_unate;
+        cell_rise (delay_template) {
+          values ("0.04930, 0.05650, 0.08050", \
+            "0.05330, 0.06050, 0.08450", \
+            "0.06330, 0.07050, 0.09450");
+        }
+        cell_fall (delay_template) {
+          values ("0.04930, 0.05650, 0.08050", \
+            "0.05330, 0.06050, 0.08450", \
+            "0.06330, 0.07050, 0.09450");
+        }
+        rise_transition (delay_template) {
+          values ("0.03260, 0.03800, 0.05600", \
+            "0.04060, 0.04600, 0.06400", \
+            "0.06060, 0.06600, 0.08400");
+        }
+        fall_transition (delay_template) {
+          values ("0.03260, 0.03800, 0.05600", \
+            "0.04060, 0.04600, 0.06400", \
+            "0.06060, 0.06600, 0.08400");
+        }
+      }
+    }
+  }
+}

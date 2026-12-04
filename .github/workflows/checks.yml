@@ -1,0 +1,12 @@
+# Tool-free checks only (Tempus is not available on public CI runners).
+name: structural-checks
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_inputs.py
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: ./sim/run_sim.sh
+      - run: bash -n run_lab.sh && bash -n run_all.sh
